@@ -1,0 +1,1065 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>博多うどん｜宅配便モデル マーケティング戦略設計書</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700;900&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    /* ===== CSS Reset & Base ===== */
+    *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body {
+      font-family: 'Noto Sans JP', 'Zen Kaku Gothic New', sans-serif;
+      color: #2c1810;
+      background: #faf6f0;
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* ===== Color Palette ===== */
+    :root {
+      --amber: #c8860a;
+      --amber-light: #e6a832;
+      --amber-dark: #8b5e0a;
+      --cream: #faf6f0;
+      --cream-dark: #f0e8d8;
+      --deep-green: #2d5016;
+      --green-light: #4a7c28;
+      --brown: #2c1810;
+      --brown-light: #5c3a28;
+      --white: #ffffff;
+      --red-accent: #b83232;
+      --gradient-hero: linear-gradient(135deg, #2c1810 0%, #5c3a28 30%, #8b5e0a 70%, #c8860a 100%);
+      --gradient-warm: linear-gradient(135deg, #faf6f0 0%, #f0e8d8 100%);
+      --shadow-card: 0 4px 24px rgba(44, 24, 16, 0.08);
+      --shadow-hover: 0 12px 40px rgba(44, 24, 16, 0.16);
+    }
+
+    /* ===== Utility ===== */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+    .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+    .fade-in.visible { opacity: 1; transform: translateY(0); }
+    .section-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--amber);
+      border: 1.5px solid var(--amber);
+      padding: 4px 16px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 16px;
+      color: var(--brown);
+    }
+    .section-subtitle {
+      font-size: 1.05rem;
+      color: var(--brown-light);
+      max-width: 700px;
+      margin: 0 auto 48px;
+      font-weight: 300;
+    }
+
+    /* ===== Navigation ===== */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      background: rgba(44, 24, 16, 0.95);
+      backdrop-filter: blur(12px);
+      padding: 0 24px;
+      transition: all 0.3s ease;
+    }
+    nav .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 60px;
+    }
+    nav .logo {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      letter-spacing: 0.05em;
+    }
+    nav .nav-links { display: flex; gap: 24px; list-style: none; }
+    nav .nav-links a {
+      color: rgba(255,255,255,0.7);
+      text-decoration: none;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav .nav-links a:hover { color: var(--amber-light); }
+
+    /* ===== Hero Section ===== */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      background: var(--gradient-hero);
+      position: relative;
+      overflow: hidden;
+      padding: 120px 24px 80px;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      left: -50%;
+      width: 200%;
+      height: 200%;
+      background: radial-gradient(ellipse at 30% 50%, rgba(200, 134, 10, 0.15) 0%, transparent 60%),
+                  radial-gradient(ellipse at 70% 30%, rgba(230, 168, 50, 0.1) 0%, transparent 50%);
+      animation: heroGlow 8s ease-in-out infinite alternate;
+    }
+    @keyframes heroGlow {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-2%, 2%) scale(1.05); }
+    }
+    .hero-content { position: relative; z-index: 1; max-width: 900px; }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(200, 134, 10, 0.2);
+      border: 1px solid rgba(200, 134, 10, 0.4);
+      color: var(--amber-light);
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 20px;
+      border-radius: 24px;
+      margin-bottom: 32px;
+      letter-spacing: 0.15em;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 900;
+      color: var(--white);
+      line-height: 1.2;
+      margin-bottom: 24px;
+      text-shadow: 0 2px 40px rgba(0,0,0,0.3);
+    }
+    .hero h1 .accent { color: var(--amber-light); }
+    .hero p {
+      font-size: clamp(1rem, 2vw, 1.25rem);
+      color: rgba(255,255,255,0.75);
+      max-width: 650px;
+      margin: 0 auto 40px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--white);
+      text-decoration: none;
+      padding: 14px 36px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(200, 134, 10, 0.4);
+    }
+    .hero-cta:hover {
+      background: var(--amber-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 134, 10, 0.5);
+    }
+    .hero-scroll {
+      position: absolute;
+      bottom: 40px;
+      left: 50%;
+      transform: translateX(-50%);
+      color: rgba(255,255,255,0.4);
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      animation: scrollBounce 2s ease-in-out infinite;
+    }
+    @keyframes scrollBounce {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(8px); }
+    }
+
+    /* ===== Overview Section ===== */
+    .overview {
+      padding: 100px 0;
+      background: var(--cream);
+      text-align: center;
+    }
+    .overview-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+      margin-top: 48px;
+    }
+    .overview-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 40px 32px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+    }
+    .overview-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .overview-icon {
+      width: 56px;
+      height: 56px;
+      background: linear-gradient(135deg, var(--amber), var(--amber-light));
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+    }
+    .overview-icon svg { width: 28px; height: 28px; fill: var(--white); }
+    .overview-item h3 {
+      font-size: 1.15rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--brown);
+    }
+    .overview-item p {
+      font-size: 0.92rem;
+      color: var(--brown-light);
+      line-height: 1.7;
+    }
+
+    /* ===== 6 Elements Section ===== */
+    .elements {
+      padding: 100px 0;
+      background: var(--white);
+      text-align: center;
+    }
+    .elements-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .element-card {
+      background: var(--cream);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: left;
+      position: relative;
+      overflow: hidden;
+      transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+      border: 1px solid transparent;
+    }
+    .element-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--amber);
+    }
+    .element-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--amber), var(--amber-light));
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .element-card:hover::before { opacity: 1; }
+    .element-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: var(--gradient-hero);
+      color: var(--amber-light);
+      font-size: 1.1rem;
+      font-weight: 900;
+      border-radius: 12px;
+      margin-bottom: 20px;
+    }
+    .element-card-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 44px;
+      height: 44px;
+      background: rgba(200, 134, 10, 0.1);
+      border-radius: 12px;
+      margin-left: 12px;
+      margin-bottom: 20px;
+      vertical-align: top;
+    }
+    .element-card-icon svg { width: 22px; height: 22px; fill: var(--amber); }
+    .element-card h3 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+    .element-card .element-def {
+      font-size: 0.8rem;
+      color: var(--amber-dark);
+      font-weight: 500;
+      margin-bottom: 16px;
+      letter-spacing: 0.05em;
+    }
+    .element-card p {
+      font-size: 0.93rem;
+      color: var(--brown-light);
+      line-height: 1.75;
+    }
+
+    /* ===== Insight Highlight ===== */
+    .insight-section {
+      padding: 100px 0;
+      background: var(--gradient-hero);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .insight-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: radial-gradient(ellipse at center, rgba(200, 134, 10, 0.12) 0%, transparent 70%);
+    }
+    .insight-content { position: relative; z-index: 1; }
+    .insight-section .section-label { color: var(--amber-light); border-color: var(--amber-light); }
+    .insight-section .section-title { color: var(--white); }
+    .insight-quote {
+      font-size: clamp(1.3rem, 3vw, 2rem);
+      font-weight: 700;
+      color: var(--amber-light);
+      max-width: 800px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+      position: relative;
+    }
+    .insight-quote::before, .insight-quote::after {
+      font-size: 3rem;
+      color: rgba(200, 134, 10, 0.3);
+      position: absolute;
+      line-height: 1;
+    }
+    .insight-quote::before { content: '\201C'; top: -20px; left: -20px; }
+    .insight-quote::after { content: '\201D'; bottom: -30px; right: -10px; }
+    .insight-cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .insight-card {
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(255,255,255,0.12);
+      border-radius: 16px;
+      padding: 28px 24px;
+      backdrop-filter: blur(8px);
+      transition: all 0.3s ease;
+    }
+    .insight-card:hover {
+      background: rgba(255,255,255,0.14);
+      transform: translateY(-4px);
+    }
+    .insight-card .emoji { font-size: 1.8rem; margin-bottom: 12px; display: block; }
+    .insight-card p {
+      font-size: 0.9rem;
+      color: rgba(255,255,255,0.85);
+      line-height: 1.7;
+    }
+
+    /* ===== Risk Section ===== */
+    .risk-section {
+      padding: 100px 0;
+      background: var(--cream);
+      text-align: center;
+    }
+    .risk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 48px;
+    }
+    .risk-card {
+      background: var(--white);
+      border-radius: 20px;
+      padding: 40px 32px;
+      text-align: left;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+      border-left: 4px solid var(--red-accent);
+    }
+    .risk-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .risk-card .risk-label {
+      display: inline-block;
+      background: rgba(184, 50, 50, 0.08);
+      color: var(--red-accent);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .risk-card h3 {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 12px;
+    }
+    .risk-card .risk-desc {
+      font-size: 0.9rem;
+      color: var(--brown-light);
+      line-height: 1.7;
+      margin-bottom: 20px;
+    }
+    .risk-card .solution-label {
+      display: inline-block;
+      background: rgba(45, 80, 22, 0.08);
+      color: var(--deep-green);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .risk-card .solution-text {
+      font-size: 0.9rem;
+      color: var(--deep-green);
+      line-height: 1.7;
+      font-weight: 500;
+    }
+
+    /* ===== CTA Section ===== */
+    .cta-section {
+      padding: 100px 0;
+      background: var(--white);
+      text-align: center;
+    }
+    .cta-box {
+      background: var(--gradient-hero);
+      border-radius: 24px;
+      padding: 64px 40px;
+      max-width: 800px;
+      margin: 0 auto;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; right: -30%;
+      width: 80%;
+      height: 200%;
+      background: radial-gradient(ellipse, rgba(200, 134, 10, 0.2) 0%, transparent 60%);
+    }
+    .cta-box .cta-inner { position: relative; z-index: 1; }
+    .cta-box h2 {
+      font-size: clamp(1.5rem, 3.5vw, 2.2rem);
+      font-weight: 900;
+      color: var(--white);
+      margin-bottom: 16px;
+      line-height: 1.4;
+    }
+    .cta-box p {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 550px;
+      margin: 0 auto 32px;
+      line-height: 1.8;
+    }
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--amber);
+      color: var(--white);
+      text-decoration: none;
+      padding: 16px 40px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 20px rgba(200, 134, 10, 0.4);
+      border: none;
+      cursor: pointer;
+    }
+    .cta-btn:hover {
+      background: var(--amber-light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(200, 134, 10, 0.5);
+    }
+
+    /* ===== Footer ===== */
+    footer {
+      background: var(--brown);
+      padding: 48px 24px;
+      text-align: center;
+    }
+    footer .footer-brand {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--amber-light);
+      margin-bottom: 8px;
+    }
+    footer p {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.4);
+      line-height: 1.6;
+    }
+    footer .footer-divider {
+      width: 40px;
+      height: 2px;
+      background: var(--amber);
+      margin: 16px auto;
+      opacity: 0.4;
+    }
+
+    /* ===== Responsive ===== */
+    @media (max-width: 768px) {
+      .elements-grid, .risk-grid { grid-template-columns: 1fr; }
+      .overview-grid { grid-template-columns: 1fr; }
+      .insight-cards { grid-template-columns: 1fr 1fr; }
+      nav .nav-links { display: none; }
+      .hero { padding: 100px 20px 60px; }
+      .cta-box { padding: 48px 24px; }
+    }
+    @media (max-width: 480px) {
+      .insight-cards { grid-template-columns: 1fr; }
+    }
+
+    /* ===== Flow Diagram ===== */
+    .flow-section {
+      padding: 80px 0;
+      background: var(--cream-dark);
+      text-align: center;
+    }
+    .flow-container {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 40px;
+    }
+    .flow-step {
+      background: var(--white);
+      border-radius: 12px;
+      padding: 16px 20px;
+      min-width: 120px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+    }
+    .flow-step:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); }
+    .flow-step .flow-num {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--amber);
+      margin-bottom: 4px;
+    }
+    .flow-step .flow-name {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--brown);
+    }
+    .flow-arrow {
+      color: var(--amber);
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+    @media (max-width: 768px) {
+      .flow-container { flex-direction: column; }
+      .flow-arrow { transform: rotate(90deg); }
+    }
+
+    /* ===== Measurement Section ===== */
+    .measurement-section {
+      padding: 100px 0;
+      background: var(--cream-dark);
+      text-align: center;
+    }
+    .measurement-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 48px;
+    }
+    .measurement-item {
+      background: var(--white);
+      border-radius: 16px;
+      padding: 32px 24px;
+      box-shadow: var(--shadow-card);
+      transition: all 0.3s ease;
+    }
+    .measurement-item:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+    }
+    .measurement-item .metric-icon {
+      font-size: 1.5rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+    .measurement-item h4 {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 8px;
+    }
+    .measurement-item p {
+      font-size: 0.82rem;
+      color: var(--brown-light);
+      line-height: 1.6;
+    }
+
+    /* ===== Vehicle Section ===== */
+    .vehicle-section {
+      padding: 100px 0;
+      background: var(--white);
+      text-align: center;
+    }
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      margin-top: 48px;
+    }
+    .vehicle-card {
+      background: var(--cream);
+      border-radius: 16px;
+      padding: 36px 28px;
+      text-align: left;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(200, 134, 10, 0.1);
+    }
+    .vehicle-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--amber);
+    }
+    .vehicle-card .vehicle-tag {
+      display: inline-block;
+      background: rgba(200, 134, 10, 0.1);
+      color: var(--amber-dark);
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 6px;
+      margin-bottom: 16px;
+    }
+    .vehicle-card h4 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brown);
+      margin-bottom: 10px;
+    }
+    .vehicle-card p {
+      font-size: 0.88rem;
+      color: var(--brown-light);
+      line-height: 1.7;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation -->
+  <nav>
+    <div class="nav-inner">
+      <div class="logo">Delivery Model | 博多うどん</div>
+      <ul class="nav-links">
+        <li><a href="#overview">概要</a></li>
+        <li><a href="#elements">6要素</a></li>
+        <li><a href="#insight">気づき</a></li>
+        <li><a href="#risks">リスク検証</a></li>
+        <li><a href="#cta">まとめ</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">DELIVERY MODEL MARKETING</div>
+      <h1>やわらかいは、<span class="accent">やさしい。</span><br>博多うどん戦略設計書</h1>
+      <p>博多が780年かけて磨いた"出汁ごと味わう"うどん。<br>宅配便モデルで紐解く、全国展開マーケティング戦略。</p>
+      <a href="#elements" class="hero-cta">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        戦略を見る
+      </a>
+    </div>
+    <div class="hero-scroll">SCROLL</div>
+  </section>
+
+  <!-- Overview Section -->
+  <section class="overview" id="overview">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Overview</span>
+        <h2 class="section-title">なぜ今、博多うどんなのか</h2>
+        <p class="section-subtitle">2025年、博多うどんは東京進出ブームの只中にある。讃岐うどんの「コシ」一辺倒だった日本のうどん文化に、「やわ」という新しい価値軸が生まれつつある。</p>
+      </div>
+      <div class="overview-grid">
+        <div class="overview-item fade-in">
+          <div class="overview-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+          </div>
+          <h3>うどん発祥の地</h3>
+          <p>1241年、承天寺の聖一国師が中国から製粉技術を持ち帰り、博多で日本初のうどんが誕生。780年以上の歴史を持つ正統派。</p>
+        </div>
+        <div class="overview-item fade-in">
+          <div class="overview-icon">
+            <svg viewBox="0 0 24 24"><path d="M16 6l2.29 2.29-4.88 4.88-4-4L2 16.59 3.41 18l6-6 4 4 6.3-6.29L22 12V6z"/></svg>
+          </div>
+          <h3>東京進出ブーム</h3>
+          <p>資さんうどん、因幡うどん、ウエストが相次いで首都圏に進出。2025年の外食トレンドグルメとして全国的に注目を集めている。</p>
+        </div>
+        <div class="overview-item fade-in">
+          <div class="overview-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+          </div>
+          <h3>「やわ」の再評価</h3>
+          <p>出汁を吸い込むために設計された柔らかい麺。商人の街・博多が育んだ合理性と優しさの食文化が、現代人の心に響いている。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Flow Diagram -->
+  <section class="flow-section">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Process</span>
+        <h2 class="section-title">宅配便モデルの設計順序</h2>
+        <p class="section-subtitle">キャンペーンは必ずこの順序で設計する。手段（乗り物）を最後に考えることが成功の鍵。</p>
+      </div>
+      <div class="flow-container fade-in">
+        <div class="flow-step"><div class="flow-num">01</div><div class="flow-name">送り主</div></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><div class="flow-num">02</div><div class="flow-name">届け先</div></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><div class="flow-num">03</div><div class="flow-name">荷物</div></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><div class="flow-num">04</div><div class="flow-name">気づき</div></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><div class="flow-num">05</div><div class="flow-name">反応の把握</div></div>
+        <span class="flow-arrow">&rarr;</span>
+        <div class="flow-step"><div class="flow-num">06</div><div class="flow-name">乗り物</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 Elements Section -->
+  <section class="elements" id="elements">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">6 Elements</span>
+        <h2 class="section-title">宅配便モデル 6つの構成要素</h2>
+        <p class="section-subtitle">博多うどんの全国展開キャンペーンを、宅配便モデルの6要素で構造化する。</p>
+      </div>
+      <div class="elements-grid">
+
+        <!-- Element 1: Sender -->
+        <div class="element-card fade-in">
+          <span class="element-number">1</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z"/></svg>
+          </span>
+          <div class="element-def">Sender / 発信源</div>
+          <h3>送り主</h3>
+          <p>博多うどん専門店・ブランド。うどん発祥の地・博多で780年以上受け継がれてきた伝統の味の体現者。讃岐の「コシ」に対する「やわ」という新しい価値軸の提唱者として、商人の街が育んだ合理性と優しさの食文化を全国に届ける。</p>
+        </div>
+
+        <!-- Element 2: Target -->
+        <div class="element-card fade-in">
+          <span class="element-number">2</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </span>
+          <div class="element-def">Target / 届け先</div>
+          <h3>届け先</h3>
+          <p>プライマリは30〜50代の首都圏在住グルメ層（特に福岡出身者）。セカンダリは食のトレンドに敏感なSNSアクティブ層。ターシャリは健康志向のファミリー層。ペルソナ：「讃岐うどんしか知らなかった東京在住の35歳会社員。SNSで博多うどんの東京進出を知り興味を持っている。」</p>
+        </div>
+
+        <!-- Element 3: Package -->
+        <div class="element-card fade-in">
+          <span class="element-number">3</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>
+          </span>
+          <div class="element-def">Package / メッセージ</div>
+          <h3>荷物</h3>
+          <p>コアメッセージ：「やわらかいは、やさしい。博多が780年かけて磨いた"出汁ごと味わう"うどん」。柔らかい麺は劣っているのではなく、出汁を吸い込むための"設計"。天然素材の出汁との一体感こそが博多うどんの真髄であり、日本のうどん文化の原点に立ち返る食体験を提供する。</p>
+        </div>
+
+        <!-- Element 4: Insight -->
+        <div class="element-card fade-in">
+          <span class="element-number">4</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M9 21c0 .55.45 1 1 1h4c.55 0 1-.45 1-1v-1H9v1zm3-19C8.14 2 5 5.14 5 9c0 2.38 1.19 4.47 3 5.74V17c0 .55.45 1 1 1h6c.55 0 1-.45 1-1v-2.26c1.81-1.27 3-3.36 3-5.74 0-3.86-3.14-7-7-7z"/></svg>
+          </span>
+          <div class="element-def">Insight / 心理的反応</div>
+          <h3>気づき</h3>
+          <p>「柔らかいうどん＝手抜きだと思っていたけど、これは"設計"だったのか！」という認識の転換。「出汁と麺が一体になるこの感覚は讃岐にはない」という発見の喜び。「博多がうどん発祥の地だったなんて」という知的好奇心の刺激。そして「やさしい味で心がほっとする」という情緒的な安心感。</p>
+        </div>
+
+        <!-- Element 5: Response Measurement -->
+        <div class="element-card fade-in">
+          <span class="element-number">5</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
+          </span>
+          <div class="element-def">Response Measurement / 計測</div>
+          <h3>反応の把握</h3>
+          <p>店舗来店数・予約数の変化（新規顧客比率）、SNSでの「#博多うどん」投稿数・エンゲージメント率、EC通販の注文数・リピート率、Webサイト訪問数と滞在時間（Wall Occupied Time）、「やわ麺」関連の検索ボリューム推移、メディア掲載数を主要KPIとして追跡する。</p>
+        </div>
+
+        <!-- Element 6: Vehicle -->
+        <div class="element-card fade-in">
+          <span class="element-number">6</span>
+          <span class="element-card-icon">
+            <svg viewBox="0 0 24 24"><path d="M20 8h-3V4H3c-1.1 0-2 .9-2 2v11h2c0 1.66 1.34 3 3 3s3-1.34 3-3h6c0 1.66 1.34 3 3 3s3-1.34 3-3h2v-5l-3-4zM6 18.5c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm13.5-9l1.96 2.5H17V9.5h2.5zm-1.5 9c-.83 0-1.5-.67-1.5-1.5s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5z"/></svg>
+          </span>
+          <div class="element-def">Vehicle / 伝達手段</div>
+          <h3>乗り物</h3>
+          <p>デジタル施策（Instagram・TikTokでの「出汁吸い込み」動画）、体験型施策（首都圏ターミナル駅でのポップアップイベント）、コンテンツ施策（ブランドストーリー動画・記事）、EC施策（冷凍麺サブスク・ふるさと納税）、PR施策（インフルエンサー試食会・メディアリリース）を展開。</p>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Insight Highlight Section -->
+  <section class="insight-section" id="insight">
+    <div class="container">
+      <div class="insight-content">
+        <div class="fade-in">
+          <span class="section-label">Key Insight</span>
+          <h2 class="section-title">ターゲットの心を動かす「気づき」</h2>
+        </div>
+        <div class="insight-quote fade-in">
+          柔らかいうどんは、手抜きではない。<br>出汁を吸い込むための、780年の"設計"だった。
+        </div>
+        <div class="insight-cards">
+          <div class="insight-card fade-in">
+            <span class="emoji">&#x1F4A1;</span>
+            <p><strong>認識の転換</strong><br>「やわ＝劣る」から「やわ＝設計」へ。価値観のパラダイムシフトを起こす。</p>
+          </div>
+          <div class="insight-card fade-in">
+            <span class="emoji">&#x2728;</span>
+            <p><strong>発見の喜び</strong><br>出汁と麺の一体感という、讃岐にはない新しい美味しさとの出会い。</p>
+          </div>
+          <div class="insight-card fade-in">
+            <span class="emoji">&#x1F4DA;</span>
+            <p><strong>知的好奇心</strong><br>博多がうどん発祥の地であるという歴史的事実への驚き。</p>
+          </div>
+          <div class="insight-card fade-in">
+            <span class="emoji">&#x1F60C;</span>
+            <p><strong>情緒的安心感</strong><br>やさしい味わいがもたらす、心がほっとする温かさ。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Measurement Section -->
+  <section class="measurement-section">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">KPI</span>
+        <h2 class="section-title">反応の把握と効果測定</h2>
+        <p class="section-subtitle">キャンペーンの成果を多角的に計測し、PDCAサイクルを回す。</p>
+      </div>
+      <div class="measurement-grid">
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x1F3EA;</span>
+          <h4>来店数・予約数</h4>
+          <p>新規顧客比率の変化を週次で追跡</p>
+        </div>
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x1F4F1;</span>
+          <h4>SNSエンゲージメント</h4>
+          <p>#博多うどん 投稿数・いいね・シェア数</p>
+        </div>
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x1F4E6;</span>
+          <h4>EC注文数</h4>
+          <p>通販の注文数・リピート率・LTV</p>
+        </div>
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x1F50D;</span>
+          <h4>検索ボリューム</h4>
+          <p>「博多うどん」「やわ麺」の検索推移</p>
+        </div>
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x23F1;</span>
+          <h4>滞在時間</h4>
+          <p>Webサイト・LP訪問数と Wall Occupied Time</p>
+        </div>
+        <div class="measurement-item fade-in">
+          <span class="metric-icon">&#x1F4F0;</span>
+          <h4>メディア露出</h4>
+          <p>掲載数・PR露出量・広告換算値</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vehicle Detail Section -->
+  <section class="vehicle-section">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Vehicle</span>
+        <h2 class="section-title">最適な伝達手段の選択</h2>
+        <p class="section-subtitle">1〜5の要素が揃った上で、メッセージを届ける最適な「乗り物」を選ぶ。</p>
+      </div>
+      <div class="vehicle-grid">
+        <div class="vehicle-card fade-in">
+          <span class="vehicle-tag">DIGITAL</span>
+          <h4>SNS動画コンテンツ</h4>
+          <p>Instagram Reels・TikTokで「出汁吸い込み」の瞬間を捉えた動画を配信。麺が出汁を吸う様子をスローモーションで撮影し、視覚的に「設計」を伝える。</p>
+        </div>
+        <div class="vehicle-card fade-in">
+          <span class="vehicle-tag">EXPERIENCE</span>
+          <h4>ポップアップイベント</h4>
+          <p>首都圏ターミナル駅（東京・新宿・渋谷）で期間限定の博多うどん体験イベントを開催。讃岐うどんとの食べ比べコーナーで「やわ」の価値を体感させる。</p>
+        </div>
+        <div class="vehicle-card fade-in">
+          <span class="vehicle-tag">CONTENT</span>
+          <h4>ブランドストーリー</h4>
+          <p>「博多うどんの歴史と哲学」を伝えるドキュメンタリー動画・記事を制作。780年の歴史、商人の文化、出汁へのこだわりを深掘りする。</p>
+        </div>
+        <div class="vehicle-card fade-in">
+          <span class="vehicle-tag">E-COMMERCE</span>
+          <h4>冷凍麺サブスク</h4>
+          <p>急速冷凍技術で本場の味を再現した冷凍・半生麺のサブスクリプションサービス。ふるさと納税返礼品としても展開し、全国への認知拡大を図る。</p>
+        </div>
+        <div class="vehicle-card fade-in">
+          <span class="vehicle-tag">PR</span>
+          <h4>インフルエンサー施策</h4>
+          <p>フードジャーナリスト・グルメインフルエンサー向けの試食会を開催。メディアリリースと合わせて、第三者からの信頼性の高い情報発信を促進する。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Risk Section -->
+  <section class="risk-section" id="risks">
+    <div class="container">
+      <div class="fade-in">
+        <span class="section-label">Risk Analysis</span>
+        <h2 class="section-title">リスク検証と成功へのアドバイス</h2>
+        <p class="section-subtitle">計画を成功に導くため、懐疑的な視点から3つのリスクを検証し、具体的な対策を提示する。</p>
+      </div>
+      <div class="risk-grid">
+        <div class="risk-card fade-in">
+          <span class="risk-label">RISK 01</span>
+          <h3>「柔らかい＝美味しくない」という先入観の壁</h3>
+          <p class="risk-desc">讃岐うどんの「コシ」が日本のうどん文化のスタンダードとなっている中、「柔らかい麺」に対する否定的な先入観を覆すのは容易ではない。初回体験で期待値とのギャップが生まれ、ネガティブな口コミが広がるリスクがある。</p>
+          <span class="solution-label">対策</span>
+          <p class="solution-text">「やわ」の理由（出汁を吸い込む設計）を科学的・歴史的に説明するコンテンツを先行投入。食べる前に「なぜ柔らかいのか」を理解させることで、体験の質を根本から変える。食べ比べイベントで体感的に価値を伝える。</p>
+        </div>
+        <div class="risk-card fade-in">
+          <span class="risk-label">RISK 02</span>
+          <h3>一過性のブームで終わるリスク</h3>
+          <p class="risk-desc">2025年の東京進出ブームが一時的な話題で終わり、定着しない可能性がある。メディア露出が減少した後、来店数が急落し、撤退を余儀なくされるシナリオも想定される。</p>
+          <span class="solution-label">対策</span>
+          <p class="solution-text">リピーター施策（サブスクリプション、ポイントプログラム）と季節限定メニューによる継続的な話題創出。地域コミュニティとの連携や、常連客のファンベース構築により、ブームに依存しない安定的な顧客基盤を形成する。</p>
+        </div>
+        <div class="risk-card fade-in">
+          <span class="risk-label">RISK 03</span>
+          <h3>品質の均一化が困難</h3>
+          <p class="risk-desc">博多うどんの「やわ麺」は鮮度と茹で加減が命。通販や県外店舗で本場の味を再現するのが技術的に難しく、品質のばらつきがブランド毀損につながるリスクがある。</p>
+          <span class="solution-label">対策</span>
+          <p class="solution-text">急速冷凍技術の活用と店舗での茹で時間の厳格なマニュアル化。品質管理体制の強化に加え、定期的な覆面調査を実施。通販商品には「美味しい食べ方ガイド」を同梱し、家庭でも最適な状態で楽しめるよう支援する。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Section -->
+  <section class="cta-section" id="cta">
+    <div class="container">
+      <div class="cta-box fade-in">
+        <div class="cta-inner">
+          <h2>やわらかいは、やさしい。<br>博多うどんの新しい物語を、全国へ。</h2>
+          <p>宅配便モデルで設計されたこの戦略は、「手段の目的化」を防ぎ、誰に・何を・どう届けるかを明確にした上で、最適な伝達手段を選択しています。</p>
+          <a href="#overview" class="cta-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
+            もう一度読む
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-brand">Delivery Model Marketing</div>
+    <div class="footer-divider"></div>
+    <p>博多うどん マーケティング戦略設計書</p>
+    <p style="margin-top: 8px;">作成日: 2026年4月1日 | Powered by Delivery Model Marketing Framework</p>
+  </footer>
+
+  <!-- Intersection Observer for Fade-in Animation -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry, index) => {
+          if (entry.isIntersecting) {
+            setTimeout(() => {
+              entry.target.classList.add('visible');
+            }, index * 100);
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+      document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+
+      // Smooth scroll for nav links
+      document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function (e) {
+          e.preventDefault();
+          const target = document.querySelector(this.getAttribute('href'));
+          if (target) {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          }
+        });
+      });
+
+      // Nav background on scroll
+      const nav = document.querySelector('nav');
+      window.addEventListener('scroll', () => {
+        if (window.scrollY > 100) {
+          nav.style.background = 'rgba(44, 24, 16, 0.98)';
+          nav.style.boxShadow = '0 2px 20px rgba(0,0,0,0.2)';
+        } else {
+          nav.style.background = 'rgba(44, 24, 16, 0.95)';
+          nav.style.boxShadow = 'none';
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
